@@ -1,151 +1,73 @@
-import Head from 'next/head';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import React from 'react';
-import { BellRing } from 'lucide-react';
-import Image from 'next/image';
+import { PaperPage } from '../components/PaperPage';
+import { COMPANY, EMAIL } from '../site';
 
-export default function PrivacyPolicyPage() {
-  const appName = "Remindo";
-  const companyName = "PNT Apps";
-  const contactEmail = "projectninjatech@gmail.com";
-  const effectiveDate = "Dec 14, 2025";
+export const metadata: Metadata = { title: 'Privacy Policy', description: 'What Remindo keeps on your device, what it sends, and why.', alternates: { canonical: '/privacy-policy' } };
 
+export default function PrivacyPolicy() {
   return (
-    <>
-      <Head>
-        <title>{appName} - Privacy Policy</title>
-        <meta name="description" content={`Privacy Policy for ${appName} - Learn how we handle your data.`} />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-
-      <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">
-        {/* Header */}
-        <header className="bg-white shadow-md py-4">
-          <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
-            <a href="#home" className="flex items-center space-x-2">
-              <Image
-                src="/assets/logo.png"
-                alt={`${appName} Logo`}
-                width={50}
-                height={50}
-                className="rounded-full"
-              />
-            </a>
-            <nav>
-              <Link href="/" className="text-gray-700 hover:text-purple-600 transition-colors duration-300 font-medium">
-                Back to Home
-              </Link>
-            </nav>
-          </div>
-        </header>
-
-        {/* Privacy Policy Content */}
-        <main className="container mx-auto px-4 sm:px-6 py-12 md:py-16 max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-purple-700 mb-6 text-center">
-            Privacy Policy for {appName}
-          </h1>
-          <p className="text-sm text-gray-500 mb-10 text-center">Last updated: {effectiveDate}</p>
-
-          {/* 1. INTRODUCTION */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">1. Introduction</h2>
-            <p className="text-gray-700 leading-relaxed">
-              Welcome to {appName}, operated by {companyName}. We are committed to protecting your privacy.
-              This policy explains our simple approach: <strong>we do not collect, store, or access any personal information from you. </strong>
-              All reminder data stays on your device.
-            </p>
-          </section>
-
-          {/* 2. INFORMATION WE DO NOT COLLECT */}
-          <section className="mb-8">
-            <h2 className="2xl font-bold text-gray-800 mb-4">2. Information We DO NOT Collect</h2>
-            <p className="text-gray-700 leading-relaxed">We want to be completely clear:</p>
-            <ul className="list-disc list-inside ml-4 mt-3 text-gray-700 leading-relaxed">
-              <li>No account required.</li>
-              <li>No name, email, phone number, or personal profile information collected.</li>
-              <li>No reminder content, notes, tasks, or events are sent to us.</li>
-              <li>We do not track your location.</li>
-              <li>We do not collect device data or analytics.</li>
-            </ul>
-          </section>
-
-          {/* 3. LOCAL DATA */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">3. Your Data is Local (On Your Device)</h2>
-            <p className="text-gray-700 leading-relaxed">
-              Everything you create in {appName} — reminders, tasks, notes, dates, and times —
-              is <strong>stored exclusively on your device</strong>.
-            </p>
-            <ul className="list-disc list-inside ml-4 mt-3 text-gray-700 leading-relaxed">
-              <li>No data is transmitted to our servers.</li>
-              <li>You have full control over your data.</li>
-              <li>Deleting the app may remove all your data permanently.</li>
-              <li>All notifications are generated locally on your device, not through our servers.</li>
-            </ul>
-          </section>
-
-          {/* 5. CHILDREN'S PRIVACY */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">5. Children's Privacy</h2>
-            <p className="text-gray-700 leading-relaxed">
-              {appName} is not intended for children under 13.
-              While we do not collect any personal data, we encourage parental supervision
-              to ensure reminders and notifications are set responsibly.
-            </p>
-            <p className="text-gray-700 leading-relaxed mt-2">
-              We do not knowingly collect information from children. If you believe a child
-              has used the app and you have concerns, please contact us.
-            </p>
-          </section>
-
-          {/* 6. AGE SUITABILITY */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">6. Age Suitability</h2>
-            <p className="text-gray-700 leading-relaxed">
-              {appName} is rated <strong>4+</strong> on the App Store and is suitable for a general audience.
-              The app does not contain any sensitive, objectionable, or restricted content.
-              All reminders and data remain private on your device, and we do not access or collect them.
-            </p>
-            <p className="text-gray-700 leading-relaxed mt-3">
-              Since no data is transmitted externally, {appName} is safe for users of all ages.
-              However, children under 13 should use the app with parental guidance.
-            </p>
-          </section>
-
-          {/* 7. POLICY CHANGES */}
-          <section className="mb-8">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">7. Changes to This Privacy Policy</h2>
-            <p className="text-gray-700 leading-relaxed">
-              We may update this Privacy Policy occasionally. Any updates will be posted here with an updated date.
-              Continued use of the app after changes means you accept the revised policy.
-            </p>
-          </section>
-
-          {/* 8. CONTACT */}
-          <section>
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">8. Contact Us</h2>
-            <p className="text-gray-700 leading-relaxed">
-              If you have any questions or suggestions about this Privacy Policy, contact us at:
-            </p>
-            <p className="text-purple-600 font-semibold mt-3">
-              Email: <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
-            </p>
-          </section>
-        </main>
-
-        {/* Footer */}
-        <footer className="bg-gray-900 text-gray-400 py-8 text-center">
-          <div className="container mx-auto px-4 sm:px-6">
-            <Link href="/" className="flex justify-center items-center space-x-2 mb-4">
-              <BellRing className="text-purple-400" size={24} />
-              <p className="text-xl font-bold text-white">{appName}</p>
-            </Link>
-            <p className="text-sm text-gray-500">
-              &copy; {new Date().getFullYear()} {companyName}. All rights reserved.
-            </p>
-          </div>
-        </footer>
+    <PaperPage title="Privacy Policy" note="Last updated: December 28, 2026" look="wave">
+      <div className="short">
+        <p><b>The short version:</b></p>
+        <ul>
+          <li>Your reminders, notes and health entries stay on your device. We can’t see them.</li>
+          <li>There is no account, no advertising and no tracking across other apps or websites.</li>
+          <li>A few technical details are sent so purchases and in-app announcements work. They are listed below.</li>
+          <li>We never sell your data.</li>
+        </ul>
       </div>
-    </>
+
+      <h2>1. Who we are</h2>
+      <p>Remindo is made by {COMPANY} (“we”, “us”). This policy covers the Remindo app and this website. You can reach us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+
+      <h2>2. What stays on your device</h2>
+      <p>Remindo saves these things only on your iPhone or iPad:</p>
+      <ul>
+        <li>reminders, with their titles, notes, dates, times, types and colors</li>
+        <li>health reminder settings, water entries, breaks and streaks</li>
+        <li>app settings, such as your color theme</li>
+      </ul>
+      <p>Notifications are created on your device, not on a server. Remindo does not read Apple Health, your contacts, your photos or your location.</p>
+
+      <h2>3. What is sent, and why</h2>
+      <p><b>Purchases (Apple and RevenueCat).</b> Apple handles every payment. We never receive your card number or your Apple Account password. We use RevenueCat to check whether Premium is active. When the app runs, RevenueCat receives:</p>
+      <ul>
+        <li>a random ID made for the app, not your name or email</li>
+        <li>your Remindo purchases, trials and renewals</li>
+        <li>basic technical details, such as app version, system version, device type, country or region, and IP address</li>
+      </ul>
+      <p>See the <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a> and the <a href="https://www.apple.com/legal/privacy/">Apple privacy policy</a>.</p>
+      <p><b>Announcements (Supabase).</b> The app sometimes shows an event or offer from us. To check for one, it asks our database, hosted by Supabase, for the current announcement. The request does not include your reminders or your name. As with any internet request, the server and the service that hosts the pictures can see your IP address and basic connection details. See the <a href="https://supabase.com/privacy">Supabase privacy policy</a>.</p>
+      <p><b>Messages to us.</b> If you email us or write on Telegram, we receive your address or username and what you write. We use it to reply.</p>
+      <p><b>This website (Vercel).</b> The site has no analytics and sets no advertising cookies. Our host, Vercel, processes IP addresses and basic request details to deliver the pages and keep them secure. See the <a href="https://vercel.com/legal/privacy-policy">Vercel privacy policy</a>.</p>
+
+      <h2>4. Why we are allowed to use this data</h2>
+      <p>Where the law asks for a legal reason, we rely on these: providing the Premium access you asked for, our legitimate interest in running a safe and working app, and legal duties such as keeping purchase records.</p>
+
+      <h2>5. Sharing and other countries</h2>
+      <p>We share data only with the services named above, for the purposes described, or when the law requires it. These services may process data outside your country, including in the United States, under the safeguards in their own terms.</p>
+
+      <h2>6. How long data is kept, and how to delete it</h2>
+      <ul>
+        <li><b>On your device:</b> until you delete it. Deleting the app also deletes the reminders. We keep no copy and can’t bring them back.</li>
+        <li><b>Purchase records:</b> for as long as they are needed to provide Premium and to meet legal duties. To ask for deletion, email us with your order date and country, so we can find the record. Never send card details.</li>
+        <li><b>Messages:</b> for as long as we need them to help you. You can ask us to delete them.</li>
+      </ul>
+
+      <h2>7. Your choices and rights</h2>
+      <p>You can turn off notifications at any time in your device settings. Depending on where you live, you may have the right to see, correct, delete or get a copy of your personal data, to object to its use, and to complain to your data protection authority. Email us and we will help.</p>
+
+      <h2>8. Children</h2>
+      <p>Remindo is suitable for a general audience, but it is not made specifically for children. We do not knowingly collect personal details from children under 13. If you think a child has sent us personal details, email us and we will delete them.</p>
+
+      <h2>9. Security</h2>
+      <p>Data sent by the app and this site travels over an encrypted connection. Reminders on your device are protected by your device’s own security, so use a passcode.</p>
+
+      <h2>10. Changes</h2>
+      <p>If this policy changes, we will update this page and the date at the top. If a change is important, we will also tell you in the app.</p>
+
+      <p>Please also read our <Link href="/terms-of-service">Terms of Service</Link>.</p>
+    </PaperPage>
   );
 }
