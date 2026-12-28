@@ -1,172 +1,69 @@
-import Head from 'next/head';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import React from 'react';
-import { BellRing } from 'lucide-react'; // For the app logo in the header/footer
-import Image from 'next/image';
+import { PaperPage } from '../components/PaperPage';
+import { COMPANY, EMAIL } from '../site';
 
-export default function TermsOfServicePage() {
-    const appName = "Remindo";
-    const companyName = "PNT Apps"; // Replace with your company name, e.g., "Remindo Inc."
-    const contactEmail = "projectninjatech@gmail.com"; // Replace with your contact email
-    const effectiveDate = "May 29, 2025"; // Current date
+export const metadata: Metadata = { title: 'Terms of Service', description: 'The rules for using Remindo, including Premium, subscriptions, trials and refunds.', alternates: { canonical: '/terms-of-service' } };
 
-    return (
-        <>
-            <Head>
-                <title>{appName} - Terms of Service</title>
-                <meta name="description" content={`Terms of Service for ${appName} - Legal terms governing your use of the app.`} />
-                <link rel="icon" href="/favicon.ico" />
-            </Head>
+export default function Terms() {
+  return (
+    <PaperPage title="Terms of Service" note="Last updated: December 28, 2026" look="water">
+      <h2>1. Agreement</h2>
+      <p>These terms are an agreement between you and {COMPANY} (“we”, “us”) for the Remindo app. By using Remindo, you agree to them and to Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard license agreement for apps</a>. Our <Link href="/privacy-policy">Privacy Policy</Link> explains how data is handled. If you don’t agree, please don’t use the app.</p>
+      <p>If you are under 13, or under the age at which you can make agreements where you live, use Remindo only with permission from a parent or guardian.</p>
 
-            <div className="min-h-screen bg-gray-50 text-gray-800 font-sans">
-                {/* Header */}
-        <header className="bg-white shadow-md py-4">
-          <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
-            <a href="#home" className="flex items-center space-x-2">
-              {/* Replaced BellRing with Image component */}
-              <Image
-                src="/assets/logo.png" // Path to your logo image
-                alt={`${appName} Logo`} // Alt text for accessibility
-                width={50} // Desired width of the logo
-                height={50} // Desired height of the logo (adjust as needed for aspect ratio)
-                className="rounded-full" // Add styling like rounded corners if your logo is circular
-              />
-              {/* <h1 className="text-2xl font-bold text-purple-700">{appName}</h1> */}
-            </a>
-            <nav>
-              <Link href="/" className="text-gray-700 hover:text-purple-600 transition-colors duration-300 font-medium">
-                Back to Home
-              </Link>
-            </nav>
-          </div>
-        </header>
+      <h2>2. What Remindo does</h2>
+      <p>Remindo lets you create reminders for tasks and healthy habits. Your reminders are saved on your device, and no account is needed. We may add, change or remove features over time.</p>
 
-                {/* Terms of Service Content */}
-                <main className="container mx-auto px-4 sm:px-6 py-12 md:py-16 max-w-3xl">
-                    <h1 className="text-3xl sm:text-4xl font-extrabold text-purple-700 mb-6 text-center">Terms of Service for {appName}</h1>
-                    <p className="text-sm text-gray-500 mb-10 text-center">Last updated: {effectiveDate}</p>
+      <h2>3. Not medical advice, and not for emergencies</h2>
+      <p>Remindo is a general reminder tool. It is not a medical device and does not give medical advice. Follow the instructions of your doctor or pharmacist.</p>
+      <p>A notification can be late or missing, for example because of your notification settings, a Focus, an empty battery, a time change or a system limit. Don’t rely on Remindo alone for medicine or anything else where a missed alert could cause harm.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">1. Acceptance of Terms</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            Welcome to {appName} (&quot;App&quot;), operated by {companyName} (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;). These Terms of Service (&quot;Terms&quot;) govern your access to and use of the {appName} mobile application.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed mt-3">
-                            By accessing or using the App, you signify that you have read, understood, and agree to be bound by these Terms, as well as our <Link href="/privacy-policy" className="text-purple-600 hover:underline">Privacy Policy</Link>. If you do not agree with these Terms, you must not use the App.
-                        </p>
-                    </section>
+      <h2>4. Free version and Premium</h2>
+      <p>You can use Remindo for free with the limits shown in the app. Premium removes them. The app shows the current price in your currency before you buy. We offer:</p>
+      <ul>
+        <li><b>Lifetime:</b> one payment, with no renewal. It covers Premium in Remindo for as long as the app is available and supported.</li>
+        <li><b>Yearly and Weekly:</b> subscriptions that renew automatically until you cancel.</li>
+      </ul>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">2. The {appName} Service</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            {appName} is a mobile application designed to help you create, manage, and receive reminders and tasks. It provides a simple and intuitive interface to help you stay organized.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed mt-3">
-                            <strong>Key Features and Data Handling:</strong>
-                        </p>
-                        <ul className="list-disc list-inside ml-4 mt-3 text-gray-700 leading-relaxed">
-                            <li className="mb-2">
-                                <strong>Local Data Storage:</strong> All your reminder and task data (e.g., reminder content, dates, times) is stored exclusively on your device. We do not collect, store, or have access to your personal reminder data on our servers.
-                            </li>
-                            <li className="mb-2">
-                                <strong>No Account Creation:</strong> {appName} does not require you to create an account or provide any personal information (like your name or email address) to use its core functionalities.
-                            </li>
-                            <li className="mb-2">
-                                <strong>Local Notifications:</strong> All notifications generated by {appName} are local device notifications. We do not control or monitor these notifications from our end.
-                            </li>
-                        </ul>
-                    </section>
+      <h2>5. Subscriptions and free trials</h2>
+      <ul>
+        <li>Payment is charged to your Apple Account when you confirm the purchase, or when a free trial ends.</li>
+        <li>A subscription renews at the end of each period unless you cancel at least 24 hours before it ends. Your account is charged for the renewal within 24 hours before the end of the period.</li>
+        <li>If you are offered a free trial, the app shows its length before you start. Cancel at least 24 hours before the trial ends to avoid being charged.</li>
+        <li>To cancel, open Settings on your device, tap your name, then Subscriptions, then Remindo. Deleting the app does not cancel a subscription.</li>
+        <li>After you cancel, Premium stays active until the end of the period you paid for.</li>
+        <li>If a subscription price goes up, Apple will tell you and ask for your consent when it is required.</li>
+        <li>Buying Lifetime does not cancel a subscription you already have. Please cancel it yourself.</li>
+      </ul>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">3. Third-Party Advertising: Google AdMob</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            To support the continued development and provide {appName} for free, we integrate Google AdMob for advertising. Please be aware that AdMob may collect certain data to provide personalized and non-personalized ads, such as device information, usage data, and non-precise location information. This data is handled by Google and its advertising partners according to their respective privacy policies.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed mt-3">
-                            For more details on how Google AdMob collects and processes data, please refer to our <Link href="/privacy-policy" className="text-purple-600 hover:underline">Privacy Policy</Link> and Google&apos;s Privacy Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline">https://policies.google.com/privacy</a>.
-                        </p>
-                    </section>
+      <h2>6. Refunds and restoring a purchase</h2>
+      <p>Apple sells and bills all purchases, so refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. This does not limit any refund rights you have by law.</p>
+      <p>If you change devices or reinstall Remindo, open Me and tap Restore purchase, using the same Apple Account.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">4. User Obligations</h2>
-                        <ul className="list-disc list-inside ml-4 mt-3 text-gray-700 leading-relaxed">
-                            <li className="mb-2">
-                                You must be at least 13 years old to use the App.
-                            </li>
-                            <li className="mb-2">
-                                You agree to use the App only for lawful purposes and in a way that does not infringe the rights of, restrict or inhibit anyone else&apos;s use and enjoyment of the App.
-                            </li>
-                            <li className="mb-2">
-                                You are responsible for maintaining the security of your device and for any data stored locally on it.
-                            </li>
-                        </ul>
-                    </section>
+      <h2>7. Using the app fairly</h2>
+      <p>We give you a personal, non-transferable right to use Remindo on devices you own or control, as Apple’s rules allow. Please don’t break the law with it, copy or resell it, try to get around its limits, or interfere with how it works. You are responsible for your device and for what you save on it.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">5. Intellectual Property</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            The App and its original content, features, and functionality are and will remain the exclusive property of <strong>PNT Apps</strong>. The App is protected by copyright laws of India and international copyright laws. You may not use any content from the App without the prior written permission of PNT Apps.
-                        </p>
-                    </section>
+      <h2>8. Ownership</h2>
+      <p>Remindo, its design, its name and Remi the bell belong to {COMPANY} and are protected by law. What you write in your reminders is yours.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">6. Disclaimer of Warranties</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            The App is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis. We make no representations or warranties of any kind, express or implied, as to the operation of the App or the information, content, or materials included therein. To the full extent permissible by applicable law, we disclaim all warranties, express or implied, including, but not limited to, implied warranties of merchantability and fitness for a particular purpose. We do not warrant that the App will be uninterrupted, error-free, or free of viruses or other harmful components.
-                        </p>
-                    </section>
+      <h2>9. No guarantees</h2>
+      <p>We work to keep Remindo reliable, but we provide it “as is” and “as available”. As far as the law allows, we make no promises that it will always be available, free of errors, or right for a particular purpose.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">7. Limitation of Liability</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            In no event shall {companyName}, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the App; (ii) any conduct or content of any third party on the App; (iii) any content obtained from the App; and (iv) unauthorized access, use or alteration of your transmissions or content, whether based on warranty, contract, tort (including negligence) or any other legal theory, whether or not we have been informed of the possibility of such damage, and even if a remedy set forth herein is found to have failed of its essential purpose.
-                        </p>
-                    </section>
+      <h2>10. Limits of our responsibility</h2>
+      <p>As far as the law allows, {COMPANY} is not responsible for indirect or consequential losses, lost data, or losses caused by a missed or late reminder. Nothing in these terms limits rights or responsibility that the law does not allow us to limit, including your rights as a consumer.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">8. Governing Law</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            These Terms shall be governed and construed in accordance with the laws of [YOUR_COUNTRY/STATE], without regard to its conflict of law provisions.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed mt-3">
-                            Our failure to enforce any right or provision of these Terms will not be considered a waiver of those rights. If any provision of these Terms is held to be invalid or unenforceable by a court, the remaining provisions of these Terms will remain in effect.
-                        </p>
-                    </section>
+      <h2>11. About Apple</h2>
+      <p>These terms are between you and us, not Apple. We, not Apple, are responsible for Remindo, its support and any claims about it. If the app does not meet a warranty that applies, you can tell Apple, and Apple may refund the purchase price. As far as the law allows, Apple has no other warranty duty for the app. Apple and its subsidiaries are third-party beneficiaries of these terms and may enforce them. You confirm that you are not in a country under a U.S. government embargo and are not on a U.S. list of prohibited or restricted parties.</p>
 
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">9. Changes to Terms</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days&apos; notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
-                        </p>
-                        <p className="text-gray-700 leading-relaxed mt-3">
-                            By continuing to access or use our App after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the App.
-                        </p>
-                    </section>
+      <h2>12. Law</h2>
+      <p>These terms follow the laws of India. If you are a consumer, you also keep the protection of the mandatory laws of the country you live in.</p>
 
-                    <section>
-                        <h2 className="text-2xl font-bold text-gray-800 mb-4">10. Contact Us</h2>
-                        <p className="text-gray-700 leading-relaxed">
-                            If you have any questions about these Terms, please contact us:
-                        </p>
-                        <p className="text-purple-600 font-semibold mt-3">
-                            Email: <a href={`mailto:${contactEmail}`} className="hover:underline">{contactEmail}</a>
-                        </p>
-                    </section>
-                </main>
+      <h2>13. Changes and ending</h2>
+      <p>We may update these terms and will change the date at the top when we do. If a change is important, we will tell you in the app before it applies. You can stop using Remindo at any time by deleting it. If one part of these terms turns out to be invalid, the rest still applies.</p>
 
-                {/* Footer (simple version for terms page) */}
-                <footer className="bg-gray-900 text-gray-400 py-8 text-center">
-                    <div className="container mx-auto px-4 sm:px-6">
-                        <Link href="/" className="flex justify-center items-center space-x-2 mb-4">
-                            <BellRing className="text-purple-400" size={24} />
-                            <p className="text-xl font-bold text-white">{appName}</p>
-                        </Link>
-                        <p className="text-sm text-gray-500">
-                            &copy; {new Date().getFullYear()} {companyName}. All rights reserved.
-                        </p>
-                    </div>
-                </footer>
-            </div>
-        </>
-    );
+      <h2>14. Contact</h2>
+      <p>Questions? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+    </PaperPage>
+  );
 }

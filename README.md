@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Remindo website
 
-## Getting Started
+The website for [Remindo](https://apps.apple.com/app/id6746641151), live at [remindo.pntapps.com](https://remindo.pntapps.com). Built with Next.js and plain CSS, and hosted on Vercel.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before you publish:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things are
 
-## Learn More
+| File | What it is |
+|---|---|
+| `app/page.tsx` | Home page. Each part of the day is a `Scene` |
+| `app/privacy-policy`, `app/terms-of-service` | Legal pages. The app and the App Store link to them, so keep these addresses |
+| `app/contact-us` | Contact and quick help |
+| `app/components` | Remi the bell, the sky, phone frame, eye break demo, menu and footer |
+| `app/components/Duo.tsx` | The iPhone Duo that opens as you scroll |
+| `app/components/Motion.tsx` | Entrances, the Duo and Remi's eyes. It is off for people who ask for reduced motion |
+| `app/globals.css` | All colors, sizes and phone and tablet layouts |
+| `app/site.ts` | Website address, App Store link and contact email |
+| `public/screens` | App screenshots |
+| `public/share.jpg` | Picture shown when the link is shared |
+| `public/.well-known/apple-app-site-association` | Lets `/event/...` links open the app. Don't move or rename it |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+When the app changes what data it sends, or how it is sold, update the legal pages and their dates.
