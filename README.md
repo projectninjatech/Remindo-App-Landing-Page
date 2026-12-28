@@ -1,35 +1,112 @@
+<div align="center">
+
+<img src="docs/icon.webp" width="104" alt="Remindo app icon, a smiling bell">
+
 # Remindo website
 
-The website for [Remindo](https://apps.apple.com/app/id6746641151), live at [remindo.pntapps.com](https://remindo.pntapps.com). Built with Next.js and plain CSS, and hosted on Vercel.
+**You live your day. Remi remembers it.**
 
-## Run it
+The home of [Remindo](https://apps.apple.com/app/id6746641151), a cheerful reminder app for iPhone and iPad.
+
+[![Website](https://img.shields.io/badge/Website-remindo.pntapps.com-5B4BDB?style=flat-square)](https://remindo.pntapps.com) [![App Store](https://img.shields.io/badge/App_Store-Download-21104A?style=flat-square&logo=apple)](https://apps.apple.com/app/id6746641151) [![Next.js](https://img.shields.io/badge/Next.js-16-21104A?style=flat-square&logo=nextdotjs)](https://nextjs.org) [![React](https://img.shields.io/badge/React-19-21104A?style=flat-square&logo=react)](https://react.dev)
+
+<br>
+
+<a href="https://remindo.pntapps.com"><img src="docs/home.webp" alt="The top of the Remindo website, with the app on an iPhone in front of a morning sky"></a>
+
+</div>
+
+<br>
+
+## One page, one day
+
+The page starts at 7:00 AM and ends the next morning. The sky changes as you scroll, and the clock in the menu keeps time.
+
+| | |
+|:---:|:---:|
+| <img src="docs/duo.webp" alt="An iPhone Duo half open, showing Remindo"> | <img src="docs/night.webp" alt="Remindo in dark mode under a night sky, with Remi asleep on a cloud"> |
+| **10:20 AM** · iPhone Duo opens as you scroll | **10:00 PM** · Remi goes to sleep |
+| <img src="docs/watch.webp" alt="Two Apple Watch design previews, marked Coming soon"> | <img src="docs/village.webp" alt="A small village at sunrise above the footer"> |
+| **Coming soon** · Apple Watch design preview | **7:00 AM** · A new morning |
+
+There is also a real 20-second eye break to try at 11:20 AM.
+
+## Fits every screen
+
+<div align="center">
+<img src="docs/sizes.webp" alt="The website on a tablet and on three phones">
+</div>
+
+Visitors who turn on Reduce Motion get a still version of the page.
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or later.
 
 ```sh
+git clone https://github.com/projectninjatech/Remindo-App-Landing-Page.git
+cd Remindo-App-Landing-Page
 npm install
-npm run dev      # http://localhost:3000
+npm run dev
 ```
 
-Before you publish:
+Then open [localhost:3000](http://localhost:3000).
+
+Before you open a pull request, check that these two pass:
 
 ```sh
 npm run lint
 npm run build
 ```
 
-## Where things are
+## Where to change things
 
-| File | What it is |
+| I want to change… | Look in |
 |---|---|
-| `app/page.tsx` | Home page. Each part of the day is a `Scene` |
-| `app/privacy-policy`, `app/terms-of-service` | Legal pages. The app and the App Store link to them, so keep these addresses |
-| `app/contact-us` | Contact and quick help |
-| `app/components` | Remi the bell, the sky, phone frame, eye break demo, menu and footer |
-| `app/components/Duo.tsx` | The iPhone Duo that opens as you scroll |
-| `app/components/Motion.tsx` | Entrances, the Duo and Remi's eyes. It is off for people who ask for reduced motion |
-| `app/globals.css` | All colors, sizes and phone and tablet layouts |
-| `app/site.ts` | Website address, App Store link and contact email |
-| `public/screens` | App screenshots |
-| `public/share.jpg` | Picture shown when the link is shared |
-| `public/.well-known/apple-app-site-association` | Lets `/event/...` links open the app. Don't move or rename it |
+| Words, scenes or questions on the home page | `app/page.tsx` |
+| Colors, sizes, and phone and tablet layouts | `app/globals.css` |
+| The contact email, App Store link or website address | `app/site.ts` |
+| Contact details and quick help | `app/contact-us/page.tsx` |
+| Privacy Policy or Terms of Service | `app/privacy-policy`, `app/terms-of-service` |
+| App screenshots | `public/screens` |
+| The picture shown when someone shares the link | `public/share.jpg` |
 
-When the app changes what data it sends, or how it is sold, update the legal pages and their dates.
+<details>
+<summary><b>What each component does</b></summary>
+
+<br>
+
+| Component | What it does |
+|---|---|
+| `Remi.tsx` | Remi the bell, with a hat, drink or medal for each scene |
+| `Duo.tsx` | The iPhone Duo that opens as you scroll |
+| `EyeBreak.tsx` | The working 20-second eye break |
+| `Watch.tsx` | The Apple Watch design preview |
+| `Phone.tsx` | The iPhone frame and the alerts |
+| `Scenery.tsx`, `Village.tsx` | Clouds, stars, moon, hills and houses |
+| `Motion.tsx` | Entrances, the Duo and Remi's eyes |
+| `Words.tsx` | Headlines that rise in word by word |
+| `Nav.tsx`, `Footer.tsx`, `StoreBadge.tsx` | Menu with the clock, footer and App Store button |
+| `PaperPage.tsx` | Layout for the legal, contact and "not found" pages |
+
+</details>
+
+## Please be careful with
+
+- **The legal page addresses.** The app links to `/privacy-policy` and `/terms-of-service`, so don't rename them.
+- **`public/.well-known/apple-app-site-association`.** It lets `/event/...` links open the app. Don't move or rename it.
+- **What the legal pages say.** If the app starts to send different data, or is sold in a different way, update both pages and their dates.
+
+## Publishing
+
+Vercel builds a preview for each pull request. When a pull request is merged into `main`, the live website updates.
+
+## Contact
+
+Questions or ideas? Write to [pntapps.dev@gmail.com](mailto:pntapps.dev@gmail.com) or use the [contact page](https://remindo.pntapps.com/contact-us).
+
+<br>
+
+<div align="center">
+<sub>© 2026–2027 PNT Apps. Apple, the Apple logo, iPhone, iPad, Apple Watch and App Store are trademarks of Apple Inc.</sub>
+</div>
